@@ -172,6 +172,7 @@ const C_AHAMO=[['5分かけ放題（標準付帯）',0],['24時間かけ放題�
 const C_MINEO=[['かけ放題なし',0],['10分通話パック',110],['10分かけ放題',550],['時間無制限かけ放題',1210]];
 const C_NICHI=[['かけ放題なし',0],['5分かけ放題',390],['70分無料通話',700],['完全かけ放題',1600]];
 const C_NICHI70=[['70分無料通話（標準付帯）',0],['完全かけ放題',1600]];
+const C_RAKU=[['Rakuten Link利用（0円かけ放題）',0],['15分(標準)通話かけ放題',1100]];
 const C_IIJ=[['かけ放題なし',0],['5分かけ放題',220],['10分かけ放題',550],['かけ放題＋（無制限）',1400]];
 
 /* ---------- 割引セット ---------- */
@@ -221,6 +222,7 @@ const D_MINEO=[
  {k:'tg',id:'kazoku',label:'家族割引',amt:55},
  {k:'tg',id:'multi',label:'複数回線割引',amt:55},
 ];
+const D_RAKU=[ {k:'tg',id:'kazoku',label:'最強家族割',amt:110} ];
 const D_IIJ=[ {k:'tg',id:'kazoku',label:'家族割引',sub:'複数回線で適用',amt:100} ];
 
 /* ---------- データ本体 ---------- */
@@ -256,6 +258,11 @@ const CARRIERS=[
    {name:'シンプル3 S',sub:'5GB',base:3278,disc:D_YM,calls:C_YM,note:'クレカは通常−330／ゴールド−770（増額特典込み）。セット割は1つだけ。'},
    {name:'シンプル3 M',sub:'30GB',base:4378,disc:D_YM,calls:C_YM,note:'クレカは通常−330／ゴールド−770（増額特典込み）。セット割は1つだけ。'},
    {name:'シンプル3 L',sub:'35GB＋10分',base:5478,disc:D_YM,calls:C_YML,note:'10分かけ放題が標準付帯。クレカは通常−330／ゴールド−770。'},
+ ]},
+ {id:'rakuten',name:'楽天モバイル',cat:'大手',line:'楽天回線・店舗あり',plans:[
+   {name:'Rakuten最強プラン',sub:'〜3GB',base:1078,disc:D_RAKU,calls:C_RAKU,note:'使った量で自動段階変動。Rakuten Linkアプリ発信なら通話無料（標準アプリは30秒22円）。こども割・青春割はポイント還元（別途）。'},
+   {name:'Rakuten最強プラン',sub:'〜20GB',base:2178,disc:D_RAKU,calls:C_RAKU,note:'使った量で自動段階変動。Rakuten Link発信なら通話無料。'},
+   {name:'Rakuten最強プラン',sub:'無制限',base:3278,disc:D_RAKU,calls:C_RAKU,note:'20GB超は無制限。テザリング込み。Rakuten Link発信なら通話無料。'},
  ]},
  {id:'mineo',name:'mineo',cat:'MVNO',line:'ドコモ/au/SB回線が選べる',plans:[
    {name:'マイピタ',sub:'3GB',base:1298,disc:D_MINEO,calls:C_MINEO},

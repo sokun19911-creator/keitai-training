@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>料金クイズ｜研修テスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8F4; --rose:#E0567A; --roseDk:#C73E63; --text:#5B4A52; --mut:#9A848B;
+  --coral:#FF8FA3; --mint:#2FB6AC; --green:#7FC368; --pinkTint:#FFE9F0; --peachTint:#FFF2EC;
+  --card:#fff; --bd:#FBE6DE; --ok:#3a9d8e; --okTint:#E5F6F1; --ng:#E0567A; --ngTint:#FFE9F0;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--cream);}
+body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Rounded Mplus 1c","Meiryo",sans-serif;
+  color:var(--text);line-height:1.5;padding:0 0 40px;
+  background:radial-gradient(900px 380px at 50% -120px,#FFE7DC 0%,rgba(255,231,220,0) 70%),var(--cream);min-height:100vh;}
+.wrap{max-width:540px;margin:0 auto;padding:18px 16px 0;}
+header{text-align:center;padding:8px 0 4px;}
+header h1{font-size:24px;font-weight:800;color:var(--roseDk);letter-spacing:1px;}
+header p{font-size:11.5px;color:var(--mut);margin-top:5px;}
+
+.bar{display:flex;gap:10px;margin-top:14px;}
+.score{flex:1;background:#fff;border:2px solid var(--bd);border-radius:14px;padding:9px;text-align:center;box-shadow:0 2px 6px rgba(220,150,150,.08);}
+.score .n{font-size:20px;font-weight:800;color:var(--roseDk);}
+.score .l{font-size:10px;color:var(--mut);font-weight:700;margin-top:1px;}
+
+.ctrls{margin-top:14px;display:flex;flex-direction:column;gap:9px;}
+.ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ctrl .lab{font-size:11.5px;font-weight:800;color:var(--mut);min-width:58px;}
+.seg{display:flex;gap:6px;flex-wrap:wrap;flex:1;}
+.opt{border:2px solid var(--bd);background:#fff;border-radius:11px;padding:7px 12px;font-family:inherit;
+  font-size:12px;font-weight:700;color:var(--text);cursor:pointer;transition:transform .08s,background .15s,border-color .15s;}
+.opt:active{transform:scale(.95);}
+.opt.on{background:var(--pinkTint);border-color:var(--rose);color:var(--roseDk);}
+
+.qcard{background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:16px 16px 15px;margin-top:16px;
+  box-shadow:0 4px 14px rgba(220,150,150,.12);animation:rise .35s ease both;}
+@keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.qtag{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;padding:3px 11px;border-radius:11px;margin-bottom:9px;}
+.qh{font-size:12px;font-weight:800;color:var(--rose);margin:11px 0 5px;}
+.qcar{font-size:21px;font-weight:800;color:var(--roseDk);}
+.qplan{font-size:14px;font-weight:800;color:var(--text);margin-top:2px;}
+.qbase{font-size:12px;color:var(--mut);font-weight:700;margin-top:2px;}
+ul.qlist{list-style:none;margin-top:3px;}
+ul.qlist li{font-size:13px;font-weight:700;color:var(--text);padding:5px 0 5px 18px;position:relative;border-bottom:1px dotted #F3D9D0;}
+ul.qlist li:last-child{border-bottom:none;}
+ul.qlist li::before{content:"";position:absolute;left:3px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--rose);}
+ul.qlist li .hintamt{color:var(--rose);font-weight:800;font-size:11.5px;margin-left:6px;}
+.qnone{font-size:12.5px;color:var(--mut);font-weight:700;padding:4px 0;}
+
+.ans{margin-top:15px;}
+.anslab{font-size:12.5px;font-weight:800;color:var(--roseDk);margin-bottom:7px;}
+.inrow{display:flex;align-items:center;gap:10px;}
+.inrow input{flex:1;font-family:inherit;font-size:24px;font-weight:800;color:var(--roseDk);text-align:right;
+  border:2px solid var(--bd);border-radius:14px;padding:11px 14px;background:#fff;outline:none;transition:border-color .15s;}
+.inrow input:focus{border-color:var(--rose);}
+.inrow .yen{font-size:16px;font-weight:800;color:var(--text);}
+.go{width:100%;margin-top:11px;border:none;border-radius:15px;padding:14px;font-family:inherit;font-size:15px;font-weight:800;
+  color:#fff;background:var(--rose);cursor:pointer;box-shadow:0 6px 16px rgba(224,86,122,.30);transition:transform .08s,opacity .15s;}
+.go:active{transform:scale(.98);}
+.go.next{background:#fff;color:var(--roseDk);border:2px solid var(--rose);box-shadow:none;}
+
+.judge{margin-top:14px;border-radius:18px;padding:15px 16px;animation:pop .3s ease both;display:none;}
+@keyframes pop{0%{opacity:0;transform:scale(.94);}100%{opacity:1;transform:none;}}
+.judge.show{display:block;}
+.judge.correct{background:var(--okTint);border:2px solid var(--ok);}
+.judge.wrong{background:var(--ngTint);border:2px solid var(--ng);}
+.jtop{display:flex;align-items:center;gap:11px;}
+.badge{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;flex:none;}
+.correct .badge{background:var(--ok);}
+.wrong .badge{background:var(--ng);}
+.jmsg{font-size:15px;font-weight:800;}
+.correct .jmsg{color:var(--ok);}
+.wrong .jmsg{color:var(--roseDk);}
+.jsub{font-size:12px;color:var(--mut);font-weight:700;margin-top:1px;}
+.bd{margin-top:12px;background:#fff;border-radius:13px;padding:10px 12px;border:1px solid var(--bd);}
+.bd .row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;}
+.bd .row.sub{color:var(--rose);} .bd .row.add{color:var(--ok);}
+.bd .row.tot{border-top:2px dotted #F3D9D0;margin-top:5px;padding-top:7px;font-weight:800;font-size:14.5px;color:var(--roseDk);}
+.foot{font-size:10px;color:var(--mut);text-align:center;padding:18px 16px 6px;line-height:1.6;}
+@media (max-width:430px){
+  .wrap{padding:12px 11px 0;}
+  header h1{font-size:21px;}
+  header p{font-size:11px;}
+  .bar{gap:6px;margin-top:12px;}
+  .score{padding:7px 3px;border-radius:12px;}
+  .score .n{font-size:17px;}
+  .score .l{font-size:9px;}
+  .ctrls{gap:7px;margin-top:12px;}
+  .ctrl{gap:6px;}
+  .ctrl .lab{min-width:46px;font-size:11px;}
+  .opt{padding:7px 11px;font-size:12px;border-radius:10px;}
+  .qcard{padding:14px 13px;border-radius:17px;margin-top:13px;}
+  .qcar{font-size:19px;}
+  .qplan{font-size:13.5px;}
+  ul.qlist li{font-size:12.5px;}
+  .inrow input{font-size:22px;padding:11px 12px;}
+  .go{padding:13px;font-size:14.5px;}
+  .jmsg{font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <noscript><div style="background:#FFE9F0;border:2px solid #E0567A;border-radius:14px;padding:14px;margin:14px 0;color:#C73E63;font-weight:700;font-size:13px;line-height:1.6;">
+  このツールはプログラム（JavaScript）で動きます。いまは<b>ファイルのプレビュー画面</b>で開いているため動きません。<br>
+  右上「完了」→ファイルを<b>Safari や Chrome で開く</b>と正しく動きます（ホーム画面に追加すればアプリのように使えます）。
+  </div></noscript>
+  <header>
+    <h1>料金クイズ</h1>
+    <p>出された条件を見て、月額（割引後）を計算して入力 → 答え合わせ！</p>
+  </header>
+
+  <div class="bar">
+    <div class="score"><div class="n" id="sQ">0</div><div class="l">出題</div></div>
+    <div class="score"><div class="n" id="sC">0</div><div class="l">正解</div></div>
+    <div class="score"><div class="n" id="sR">0%</div><div class="l">正答率</div></div>
+    <div class="score"><div class="n" id="sS">0</div><div class="l">連続正解</div></div>
+  </div>
+
+  <div class="ctrls">
+    <div class="ctrl"><span class="lab">難易度</span><div class="seg" id="diff"></div></div>
+    <div class="ctrl"><span class="lab">出題範囲</span><div class="seg" id="scope"></div></div>
+    <div class="ctrl"><span class="lab">割引額</span><div class="seg" id="hint"></div></div>
+    <div class="ctrl"><span class="lab">基本料</span><div class="seg" id="base"></div></div>
+  </div>
+
+  <div class="qcard" id="qcard"></div>
+
+  <div class="ans" id="ans">
+    <div class="anslab">月額（割引後・税込）はいくら？</div>
+    <div class="inrow"><input id="inp" type="number" inputmode="numeric" placeholder="0" /><span class="yen">円</span></div>
+    <button class="go" id="goBtn">答え合わせ</button>
+  </div>
+
+  <div class="judge" id="judge"></div>
+
+  <div class="foot">
+    ※金額はすべて税込・月額の概算。条件に書かれた割引だけを適用して計算します。<br>
+    端末代・ユニバーサルサービス料等は含みません。2026年6月時点・各社公式より。
+  </div>
+</div>
+
+<script>
+/* ===== 通話オプション ===== */
+const C_DOCO=[['かけ放題なし',0],['5分かけ放題',880],['かけ放題（無制限）',1980]];
+const C_AU=[['かけ放題なし',0],['5分かけ放題',880],['24時間かけ放題',1980]];
+const C_SB=[['かけ放題なし',0],['5分かけ放題',880],['24時間かけ放題',1980]];
+const C_YM=[['かけ放題なし',0],['10分かけ放題',880],['24時間かけ放題',1980]];
+const C_YML=[['10分かけ放題（標準付帯）',0],['24時間かけ放題',1980]];
+const C_UQT=[['かけ放題なし',0],['通話パック60（月60分）',660],['通話放題ライト（10分）',880],['通話放題（24時間）',1980]];
+const C_UQK=[['10分かけ放題（標準付帯）',0]];
+const C_AHAMO=[['5分かけ放題（標準付帯）',0],['24時間かけ放題（＋1,100）',1100]];
+const C_MINEO=[['かけ放題なし',0],['10分通話パック',110],['10分かけ放題',550],['時間無制限かけ放題',1210]];
+const C_NICHI=[['かけ放題なし',0],['5分かけ放題',390],['70分無料通話',700],['完全かけ放題',1600]];
+const C_NICHI70=[['70分無料通話（標準付帯）',0],['完全かけ放題',1600]];
+const C_IIJ=[['かけ放題なし',0],['5分かけ放題',220],['10分かけ放題',550],['かけ放題＋（無制限）',1400]];
+
+/* ===== 割引セット ===== */
+const D_DOCO_MAX=[
+ {k:'sel',id:'minna',label:'みんなドコモ割',opts:[['なし',0],['2回線',550],['3回線以上',1210]]},
+ {k:'tg',id:'hikari',label:'ドコモ光/home5Gセット割',amt:1210},
+ {k:'sel',id:'dcard',label:'dカードお支払割',opts:[['なし',0],['dカード',220],['GOLD/PLATINUM',550]]},
+ {k:'tg',id:'denki',label:'ドコモでんきセット割',amt:110},
+ {k:'sel',id:'choki',label:'長期利用割',opts:[['なし',0],['10年以上',110],['20年以上',220]]},
+];
+const D_DOCO_MINI=[
+ {k:'tg',id:'hikari',label:'ドコモ光/home5Gセット割',amt:1210},
+ {k:'sel',id:'dcard',label:'dカードお支払割',opts:[['なし',0],['dカード',220],['GOLD/PLATINUM',550]]},
+ {k:'tg',id:'denki',label:'ドコモでんきセット割',amt:110},
+];
+const D_AU_MAX=[
+ {k:'sel',id:'fam',label:'家族割プラス',opts:[['なし',0],['2人',660],['3人以上',1210]]},
+ {k:'tg',id:'sv',label:'auスマートバリュー',amt:1100},
+ {k:'tg',id:'aupay',label:'au PAYカードお支払い割',amt:220},
+ {k:'tg',id:'d1',label:'データ1GB以下（自動）',amt:1650},
+];
+const D_AU_MINI=[
+ {k:'sel',id:'fam',label:'家族割プラス',opts:[['なし',0],['2人',660],['3人以上',1210]]},
+ {k:'tg',id:'sv',label:'auスマートバリュー',amt:1100},
+ {k:'tg',id:'aupay',label:'au PAYカードお支払い割',amt:220},
+];
+const D_UQ_T=[
+ {k:'tg',id:'d5',label:'データ5GB以下（自動）',amt:1100},
+ {k:'sel',id:'set',label:'セット割',opts:[['なし',0],['自宅セット割',1100],['家族セット割',550]]},
+ {k:'tg',id:'aupay',label:'au PAYカードお支払い割',amt:220},
+];
+const D_SB_T=[
+ {k:'sel',id:'fam',label:'新みんな家族割',opts:[['なし',0],['3回線以上',1210]]},
+ {k:'tg',id:'ouchi',label:'おうち割光セット',amt:1100},
+ {k:'sel',id:'pp',label:'PayPayカード割',opts:[['なし',0],['通常',330],['ゴールド',550]]},
+];
+const D_SB_MINI=[
+ {k:'sel',id:'fam',label:'新みんな家族割',opts:[['なし',0],['2人',220],['3回線以上',550]]},
+ {k:'tg',id:'ouchi',label:'おうち割光セット',amt:1100},
+ {k:'sel',id:'pp',label:'PayPayカード割',opts:[['なし',0],['通常',330],['ゴールド',550]]},
+];
+const D_YM=[
+ {k:'sel',id:'set',label:'セット割',opts:[['なし',0],['おうち割光セット(A)',1650],['家族割引サービス',550]]},
+ {k:'sel',id:'pp',label:'PayPayカード割',opts:[['なし',0],['通常',330],['ゴールド（計770）',770]]},
+];
+const D_MINEO=[ {k:'tg',id:'kazoku',label:'家族割引',amt:55},{k:'tg',id:'multi',label:'複数回線割引',amt:55} ];
+const D_IIJ=[ {k:'tg',id:'kazoku',label:'家族割引',amt:100} ];
+
+/* ===== データ本体 ===== */
+const CARRIERS=[
+ {id:'docomo',name:'ドコモ',cat:'大手',plans:[
+   {name:'ドコモ MAX',sub:'〜1GB',base:5698,disc:D_DOCO_MAX,calls:C_DOCO},
+   {name:'ドコモ MAX',sub:'〜3GB',base:6798,disc:D_DOCO_MAX,calls:C_DOCO},
+   {name:'ドコモ MAX',sub:'無制限',base:8448,disc:D_DOCO_MAX,calls:C_DOCO},
+   {name:'ドコモ mini',sub:'4GB',base:2750,disc:D_DOCO_MINI,calls:C_DOCO},
+   {name:'ドコモ mini',sub:'10GB',base:3850,disc:D_DOCO_MINI,calls:C_DOCO},
+ ]},
+ {id:'ahamo',name:'ahamo',cat:'サブ',plans:[
+   {name:'ahamo',sub:'30GB',base:2970,disc:[],calls:C_AHAMO},
+   {name:'ahamo 大盛り',sub:'110GB',base:4950,disc:[],calls:C_AHAMO},
+ ]},
+ {id:'au',name:'au',cat:'大手',plans:[
+   {name:'使い放題MAX＋',sub:'無制限',base:7788,disc:D_AU_MAX,calls:C_AU},
+   {name:'スマホミニプラン＋',sub:'〜1GB',base:4928,disc:D_AU_MINI,calls:C_AU},
+   {name:'スマホミニプラン＋',sub:'〜3GB',base:6578,disc:D_AU_MINI,calls:C_AU},
+   {name:'スマホミニプラン＋',sub:'〜5GB',base:8228,disc:D_AU_MINI,calls:C_AU},
+ ]},
+ {id:'uq',name:'UQ mobile',cat:'サブ',plans:[
+   {name:'コミコミバリュー',sub:'35GB＋10分',base:3828,disc:[],calls:C_UQK},
+   {name:'トクトクプラン2',sub:'〜30GB',base:4048,disc:D_UQ_T,calls:C_UQT},
+ ]},
+ {id:'softbank',name:'ソフトバンク',cat:'大手',plans:[
+   {name:'テイガク無制限',sub:'無制限',base:8008,disc:D_SB_T,calls:C_SB},
+   {name:'ミニフィット2',sub:'〜2GB',base:3058,disc:D_SB_MINI,calls:C_SB},
+   {name:'ミニフィット2',sub:'〜5GB',base:5258,disc:D_SB_MINI,calls:C_SB},
+   {name:'ペイトク2',sub:'無制限',base:10538,disc:D_SB_T,calls:C_SB},
+ ]},
+ {id:'ymobile',name:'Y!mobile',cat:'サブ',plans:[
+   {name:'シンプル3 S',sub:'5GB',base:3278,disc:D_YM,calls:C_YM},
+   {name:'シンプル3 M',sub:'30GB',base:4378,disc:D_YM,calls:C_YM},
+   {name:'シンプル3 L',sub:'35GB＋10分',base:5478,disc:D_YM,calls:C_YML},
+ ]},
+ {id:'mineo',name:'mineo',cat:'MVNO',plans:[
+   {name:'マイピタ',sub:'3GB',base:1298,disc:D_MINEO,calls:C_MINEO},
+   {name:'マイピタ',sub:'15GB',base:1958,disc:D_MINEO,calls:C_MINEO},
+   {name:'マイピタ',sub:'30GB',base:2178,disc:D_MINEO,calls:C_MINEO},
+   {name:'マイピタ',sub:'50GB',base:2948,disc:D_MINEO,calls:C_MINEO},
+   {name:'マイそく スタンダード',sub:'1.5Mbps',base:990,disc:[],calls:C_MINEO},
+   {name:'マイそく プレミアム',sub:'3Mbps',base:2200,disc:[],calls:C_MINEO},
+ ]},
+ {id:'nichitsu',name:'日本通信',cat:'MVNO',plans:[
+   {name:'合理的シンプル290',sub:'1GB',base:290,disc:[],calls:C_NICHI},
+   {name:'合理的みんなのプラン',sub:'10GB＋70分',base:1390,disc:[],calls:C_NICHI70},
+   {name:'合理的50GBプラン',sub:'50GB＋70分',base:2178,disc:[],calls:C_NICHI70},
+ ]},
+ {id:'iijmio',name:'IIJmio',cat:'MVNO',plans:[
+   {name:'ギガプラン',sub:'2GB',base:850,disc:D_IIJ,calls:C_IIJ},
+   {name:'ギガプラン',sub:'5GB',base:990,disc:D_IIJ,calls:C_IIJ},
+   {name:'ギガプラン',sub:'10GB',base:1500,disc:D_IIJ,calls:C_IIJ},
+   {name:'ギガプラン',sub:'15GB',base:1600,disc:D_IIJ,calls:C_IIJ},
+ ]},
+];
+const CATHEX={'大手':'#FF8FA3','サブ':'#2FB6AC','MVNO':'#7FC368'};
+
+/* ===== 設定 ===== */
+const DIFFS=[['やさしい',0.25,0.5],['ふつう',0.55,0.3],['むずかしい',0.85,0.15]]; // [label, 割引適用率, 通話なし率]
+const SCOPECATS=[['大手','大手'],['サブ','サブ'],['格安','MVNO']];
+let cfg={diff:1,scopes:{'大手':true,'サブ':true,'MVNO':true},hint:false,showBase:true};
+let stat={q:0,c:0,streak:0};
+let cur=null, answered=false;
+const yen=n=>n.toLocaleString('ja-JP');
+const $=id=>document.getElementById(id);
+const ri=n=>Math.floor(Math.random()*n);
+
+function poolCarriers(){
+  let cats=SCOPECATS.filter(s=>cfg.scopes[s[1]]).map(s=>s[1]);
+  if(!cats.length) cats=['大手','サブ','MVNO'];
+  return CARRIERS.map((c,i)=>cats.includes(c.cat)?i:-1).filter(i=>i>=0);
+}
+
+function gen(){
+  const [,p_on,p_callnone]=DIFFS[cfg.diff];
+  const pool=poolCarriers();
+  const ci=pool[ri(pool.length)];
+  const c=CARRIERS[ci];
+  const pi=ri(c.plans.length);
+  const p=c.plans[pi];
+  const sel={}, tg={};
+  (p.disc||[]).forEach(d=>{
+    const active=Math.random()<p_on;
+    if(d.k==='tg'){ tg[d.id]=active; }
+    else { sel[d.id]= active ? (1+ri(d.opts.length-1)) : 0; }
+  });
+  // 通話
+  let call=0;
+  if(p.calls.length>1){
+    if(Math.random()<p_callnone) call=0;
+    else call=ri(p.calls.length);
+  }
+  cur={ci,pi,sel,tg,call};
+  answered=false;
+  $('inp').value=''; $('judge').classList.remove('show'); 
+  $('goBtn').textContent='答え合わせ'; $('goBtn').classList.remove('next');
+  renderQ();
+}
+
+function compute(){
+  const p=CARRIERS[cur.ci].plans[cur.pi];
+  let total=p.base; const lines=[['base',`基本料（${p.name} ${p.sub}）`,p.base]];
+  (p.disc||[]).forEach(d=>{
+    if(d.k==='tg'){ if(cur.tg[d.id]){ total-=d.amt; lines.push(['sub',d.label,-d.amt]); } }
+    else { const oi=cur.sel[d.id]||0; const o=d.opts[oi]; if(o[1]>0){ total-=o[1]; lines.push(['sub',`${d.label}（${o[0]}）`,-o[1]]); } }
+  });
+  const cc=p.calls[cur.call];
+  if(cc[1]>0){ total+=cc[1]; lines.push(['add',`通話：${cc[0]}`,cc[1]]); }
+  if(total<0) total=0;
+  return {total,lines};
+}
+
+function renderQ(){
+  const c=CARRIERS[cur.ci], p=c.plans[cur.pi];
+  const hint=cfg.hint;
+  let h=`<span class="qtag" style="background:${CATHEX[c.cat]}">${c.cat}</span>`;
+  h+=`<div class="qh">この条件のお客さま 👤</div>`;
+  h+=`<div class="qcar">${c.name}</div>`;
+  h+=`<div class="qplan">${p.name}（${p.sub}）</div>`;
+  h+=`<div class="qbase">基本料 ${cfg.showBase?yen(p.base)+'円':'？？？円（思い出して！）'}</div>`;
+  // 割引
+  const dl=[];
+  (p.disc||[]).forEach(d=>{
+    if(d.k==='tg'){ if(cur.tg[d.id]) dl.push([d.label,d.amt]); }
+    else { const oi=cur.sel[d.id]||0; if(oi>0) dl.push([`${d.label}（${d.opts[oi][0]}）`,d.opts[oi][1]]); }
+  });
+  h+=`<div class="qh">適用する割引</div>`;
+  if(dl.length){
+    h+='<ul class="qlist">'+dl.map(x=>`<li>${x[0]}${hint?`<span class="hintamt">−${yen(x[1])}円</span>`:''}</li>`).join('')+'</ul>';
+  } else { h+=`<div class="qnone">割引なし</div>`; }
+  // 通話
+  const cc=p.calls[cur.call];
+  h+=`<div class="qh">通話オプション</div>`;
+  h+=`<ul class="qlist"><li>${cc[0]}${hint?`<span class="hintamt">${cc[1]>0?'＋'+yen(cc[1])+'円':'0円'}</span>`:''}</li></ul>`;
+  $('qcard').innerHTML=h;
+}
+
+function check(){
+  if(answered){ gen(); return; }
+  const v=parseInt(($('inp').value||'').replace(/[^0-9]/g,''),10);
+  if(isNaN(v)){ return; }
+  const r=compute(); const ok=(v===r.total);
+  answered=true;
+  stat.q++; if(ok){ stat.c++; stat.streak++; } else { stat.streak=0; }
+  $('sQ').textContent=stat.q; $('sC').textContent=stat.c;
+  $('sR').textContent=(stat.q? Math.round(stat.c/stat.q*100):0)+'%';
+  $('sS').textContent=stat.streak;
+  const j=$('judge'); j.className='judge show '+(ok?'correct':'wrong');
+  let h=`<div class="jtop"><div class="badge">${ok?'◯':'✕'}</div><div>`;
+  h+=`<div class="jmsg">${ok?'正解！':'ざんねん…'}</div>`;
+  h+=`<div class="jsub">${ok?`連続正解 ${stat.streak}`:`あなたの回答：${yen(v)}円 ／ 差額 ${yen(Math.abs(v-r.total))}円`}</div></div></div>`;
+  h+='<div class="bd">';
+  r.lines.forEach(l=>{
+    if(l[0]==='base') h+=`<div class="row"><span>${l[1]}</span><span>${yen(l[2])}円</span></div>`;
+    else if(l[0]==='sub') h+=`<div class="row sub"><span>${l[1]}</span><span>−${yen(-l[2])}円</span></div>`;
+    else h+=`<div class="row add"><span>${l[1]}</span><span>＋${yen(l[2])}円</span></div>`;
+  });
+  h+=`<div class="row tot"><span>正解（月額）</span><span>${yen(r.total)}円</span></div></div>`;
+  j.innerHTML=h;
+  $('goBtn').textContent='次の問題 →'; $('goBtn').classList.add('next');
+  $('inp').blur();
+  setTimeout(()=>{ $('judge').scrollIntoView({behavior:'smooth',block:'center'}); },60);
+}
+
+/* 設定UI */
+function chips(boxId,items,cur,cb){
+  const box=$(boxId); box.innerHTML='';
+  items.forEach((it,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'+(cur===i?' on':'');
+    b.textContent=it;
+    b.onclick=()=>cb(i);
+    box.appendChild(b);
+  });
+}
+function renderScope(){
+  const box=$('scope'); box.innerHTML='';
+  SCOPECATS.forEach(([label,cat])=>{
+    const b=document.createElement('button');
+    b.className='opt'+(cfg.scopes[cat]?' on':'');
+    b.textContent=label;
+    b.onclick=()=>{
+      cfg.scopes[cat]=!cfg.scopes[cat];
+      if(!Object.keys(cfg.scopes).some(k=>cfg.scopes[k])) cfg.scopes[cat]=true; // 最低1つは残す
+      renderCtrls(); gen();
+    };
+    box.appendChild(b);
+  });
+}
+function renderCtrls(){
+  chips('diff',DIFFS.map(d=>d[0]),cfg.diff,i=>{cfg.diff=i;renderCtrls();gen();});
+  renderScope();
+  chips('hint',['かくす','みせる'],cfg.hint?1:0,i=>{cfg.hint=(i===1);renderCtrls();renderQ();});
+  chips('base',['かくす','みせる'],cfg.showBase?1:0,i=>{cfg.showBase=(i===1);renderCtrls();renderQ();});
+}
+
+$('goBtn').onclick=check;
+$('inp').addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+renderCtrls();
+gen();
+</script>
+</body>
+</html>

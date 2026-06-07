@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>携帯研修ポータル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8F4;--rose:#E0567A;--roseDk:#C73E63;--text:#5B4A52;--mut:#9A848B;--bd:#FBE6DE;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--cream);}
+body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Meiryo",sans-serif;color:var(--text);
+  background:radial-gradient(900px 400px at 50% -120px,#FFE7DC 0%,rgba(255,231,220,0) 70%),var(--cream);min-height:100vh;padding:0 0 40px;}
+.wrap{max-width:540px;margin:0 auto;padding:28px 18px 0;}
+header{text-align:center;margin-bottom:8px;}
+.acc{width:54px;height:7px;background:var(--rose);border-radius:6px;margin:0 auto 14px;}
+h1{font-size:27px;font-weight:800;color:var(--roseDk);letter-spacing:1px;}
+.sub{font-size:12px;color:var(--mut);margin-top:7px;line-height:1.6;}
+.cards{margin-top:22px;display:flex;flex-direction:column;gap:14px;}
+.card{display:flex;align-items:center;gap:14px;text-decoration:none;background:#fff;border:2px solid var(--bd);
+  border-radius:20px;padding:18px 18px;box-shadow:0 4px 14px rgba(220,150,150,.12);transition:transform .1s,box-shadow .15s;}
+.card:active{transform:scale(.98);}
+.ico{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;flex:none;}
+.i1{background:#FFE3DC;} .i2{background:#E9F7F4;} .i3{background:#F1E9FB;}
+.ct{flex:1;}
+.ct .t{font-size:17px;font-weight:800;color:var(--roseDk);}
+.ct .d{font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.5;}
+.arrow{color:var(--rose);font-size:22px;font-weight:800;flex:none;}
+.foot{font-size:10.5px;color:var(--mut);text-align:center;margin-top:24px;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="acc"></div>
+    <h1>携帯研修ポータル</h1>
+    <p class="sub">料金の確認・計算・テストがここから全部できます<br>（スマホはホーム画面に追加すると便利）</p>
+  </header>
+
+  <div class="cards">
+    <a class="card" href="./guide.pdf">
+      <div class="ico i1">📕</div>
+      <div class="ct"><div class="t">料金ガイド</div>
+        <div class="d">会社別の基本料・割引・通話オプションをまとめた資料（PDF）</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="card" href="./calc.html">
+      <div class="ico i2">🧮</div>
+      <div class="ct"><div class="t">料金電卓</div>
+        <div class="d">キャリア→プラン→割引→通話を選ぶと月額がすぐ出る</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="card" href="./quiz.html">
+      <div class="ico i3">✏️</div>
+      <div class="ct"><div class="t">料金クイズ</div>
+        <div class="d">ランダム出題で実力テスト。難易度・範囲を選べる</div></div>
+      <div class="arrow">›</div>
+    </a>
+  </div>
+
+  <div class="foot">
+    金額はすべて税込・月額の概算です。2026年6月時点・各社公式より。<br>
+    実際の案内前に最新料金を確認してください。<br>合同会社AimHigh
+  </div>
+</div>
+</body>
+</html>
